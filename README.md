@@ -1,9 +1,9 @@
-
+﻿
 <div align="center">
 
 # PASA | Data Science
 
-### Pass it on. Make it count.
+### Pass it on, Save a semester.
 
 **Retail Price Insights for a Campus Marketplace Using Descriptive Statistical Analysis**
 
@@ -14,11 +14,11 @@
 
 A Data Science extension for PASA that transforms historical retail listing data into accessible statistical price references for students.
 
-[Overview](#overview) •
-[Dataset](#dataset) •
-[Methodology](#methodology) •
-[Results](#results-and-visualizations) •
-[Integration](#application-integration) •
+[Overview](#overview) â€¢
+[Dataset](#dataset) â€¢
+[Methodology](#methodology) â€¢
+[Results](#results-and-visualizations) â€¢
+[Integration](#application-integration) â€¢
 [Installation](#getting-started)
 
 </div>
@@ -58,7 +58,7 @@ Rather than automatically predicting secondhand selling prices, the feature allo
 
 ## Dataset
 
-The project uses the **Amazon Reviews 2023 – Office Products** metadata dataset from the McAuley Lab.
+The project uses the **Amazon Reviews 2023 â€“ Office Products** metadata dataset from the McAuley Lab.
 
 | Attribute | Description |
 |---|---|
@@ -233,7 +233,7 @@ The absolute percentage difference is calculated as:
 
 ```text
 Difference (%) =
-|Full Median - Verified Median| / Full Median × 100
+|Full Median - Verified Median| / Full Median Ã— 100
 ```
 
 These are project-defined screening criteria, not statistical confidence levels.
@@ -327,43 +327,43 @@ The complete application data is stored in:
 
 ```text
 PASA-DS/
-├── assets/
-│   └── data/
-│       └── pasa_price_insights.json
-├── data_science/
-│   ├── scripts/
-│   │   ├── extract_dataset.py
-│   │   ├── clean_dataset.py
-│   │   ├── validate_dataset.py
-│   │   ├── refine_dataset.py
-│   │   ├── targeted_refinement.py
-│   │   ├── automated_curation.py
-│   │   ├── finalize_dataset.py
-│   │   ├── exploratory_data_analysis.py
-│   │   ├── generate_price_references.py
-│   │   └── workspace_config.py
-│   ├── reports/
-│   │   ├── preprocessing/
-│   │   ├── eda/
-│   │   └── price_insights/
-│   ├── visualizations/
-│   ├── requirements.txt
-│   └── README.md
-├── lib/
-│   ├── features/
-│   │   ├── home/
-│   │   ├── listings/
-│   │   └── price_insights/
-│   ├── models/
-│   │   └── price_insight.dart
-│   └── services/
-│       └── price_insight_service.dart
-├── test/
-│   └── price_insights/
-│       ├── price_insight_test.dart
-│       └── price_insight_widget_test.dart
-├── pubspec.yaml
-└── README.md
+â”œâ”€â”€ assets/
+â”‚   â””â”€â”€ data/
+â”‚       â””â”€â”€ pasa_price_insights.json
+â”œâ”€â”€ data_science/
+â”‚   â”œâ”€â”€ scripts/
+â”‚   â”‚   â”œâ”€â”€ extract_dataset.py
+â”‚   â”‚   â”œâ”€â”€ clean_dataset.py
+â”‚   â”‚   â”œâ”€â”€ validate_dataset.py
+â”‚   â”‚   â”œâ”€â”€ refine_dataset.py
+â”‚   â”‚   â”œâ”€â”€ targeted_refinement.py
+â”‚   â”‚   â”œâ”€â”€ automated_curation.py
+â”‚   â”‚   â”œâ”€â”€ finalize_dataset.py
+â”‚   â”‚   â”œâ”€â”€ exploratory_data_analysis.py
+â”‚   â”‚   â”œâ”€â”€ generate_price_references.py
+â”‚   â”‚   â””â”€â”€ workspace_config.py
+â”‚   â”œâ”€â”€ reports/
+â”‚   â”‚   â”œâ”€â”€ preprocessing/
+â”‚   â”‚   â”œâ”€â”€ eda/
+â”‚   â”‚   â””â”€â”€ price_insights/
+â”‚   â”œâ”€â”€ visualizations/
+â”‚   â”œâ”€â”€ requirements.txt
+â”‚   â””â”€â”€ README.md
+â”œâ”€â”€ lib/
+â”‚   â”œâ”€â”€ features/
+â”‚   â”‚   â”œâ”€â”€ home/
+â”‚   â”‚   â”œâ”€â”€ listings/
+â”‚   â”‚   â””â”€â”€ price_insights/
+â”‚   â”œâ”€â”€ models/
+â”‚   â”‚   â””â”€â”€ price_insight.dart
+â”‚   â””â”€â”€ services/
+â”‚       â””â”€â”€ price_insight_service.dart
+â”œâ”€â”€ test/
+â”‚   â””â”€â”€ price_insights/
+â”‚       â”œâ”€â”€ price_insight_test.dart
+â”‚       â””â”€â”€ price_insight_widget_test.dart
+â”œâ”€â”€ pubspec.yaml
+â””â”€â”€ README.md
 ```
 
 ## Getting Started
@@ -406,7 +406,7 @@ Place the original final analytical dataset in the local workspace:
 
 ```text
 data_science/datasets/workspace/
-└── pasa_final_analytical_dataset.csv
+â””â”€â”€ pasa_final_analytical_dataset.csv
 ```
 
 Run the analysis and reference generation scripts:
@@ -479,7 +479,7 @@ These results reflect the recorded project testing session. Native Android testi
 
 ## Project Team
 
-### HEHE — CS-4101
+### HEHE â€” CS-4101
 
 | Name | Role |
 |---|---|
@@ -488,18 +488,18 @@ These results reflect the recorded project testing session. Native Android testi
 | James Louie Lacerna | Member |
 | Marielle J. Rectin | Member |
 
-**Course:** CS 421 – Fundamentals of Data Science  
+**Course:** CS 421 â€“ Fundamentals of Data Science  
 **Instructor:** Dr. Francis Jesmar P. Montalbo
 
-Batangas State University – The National Engineering University  
+Batangas State University â€“ The National Engineering University  
 Alangilan Campus  
 College of Informatics and Computing Sciences
 
 ### Collaborating Team
 
-**Fourman — CS-3104**
+**Fourman â€” CS-3104**
 
-- John Rommel P. Fernandez — Team Leader
+- John Rommel P. Fernandez â€” Team Leader
 - Rjay D. Arazula
 - Dhanreigh Atienza
 - Lloyd Reinier Lopez
@@ -518,7 +518,7 @@ This repository is a Data Science extension of the original PASA application dev
 
 **PASA**
 
-Pass it on. Make it count.
+Pass it on, Save a semester.
 
 Developed as a collaborative academic project, December 2026.
 
