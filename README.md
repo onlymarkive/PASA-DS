@@ -1,455 +1,525 @@
-## Data Science Extension — Retail Price Insights
-
-This fork extends the original PASA application with a Data Science
-feature that presents historical retail price statistics for selected
-school-related products.
-
-### Features
-
-- Dedicated Retail Price Insights navigation tab.
-- Historical median prices and interquartile ranges.
-- Descriptive statistics for selected products.
-- Human-verified subset comparisons.
-- Dataset transparency and price interpretation limitations.
-- Access to price insights from the Sell item form.
-
-### Data Science Results
-
-| Metric | Result |
-|---|---:|
-| Analytical records | 2,719 |
-| Analyzed product types | 10 |
-| Human-verified records | 300 |
-| Available product insights | 4 |
-| Automated Flutter tests passed | 55 |
-
-The analysis uses the Office Products metadata from Amazon Reviews
-2023. All displayed prices are historical USD listing prices,
-not recommended Philippine secondhand selling prices.
-
-### Documentation
-
-- [Data Science methodology and reproduction](data_science/README.md)
-- [Python processing scripts](data_science/scripts/)
-- [Statistical reports](data_science/reports/)
-- [EDA visualizations](data_science/visualizations/)
-- [Price Insights tests](test/price_insights/)
-
-### Original Project
-
-This extension is based on the original
-[PASA application](https://github.com/Rjay29/PASA).
-
-The original marketplace functionality is retained.
-
----
-
 
 <div align="center">
 
-# PASA
+# PASA | Data Science
 
-### Pass it on. Save a semester.
+### Pass it on. Make it count.
 
-A student-to-student marketplace for textbooks, uniforms, lab gowns, calculators, and drafting tools.<br>
-Buy it, swap it, or get it for free, straight from a classmate.
+**Retail Price Insights for a Campus Marketplace Using Descriptive Statistical Analysis**
 
-<br>
+![Python](https://img.shields.io/badge/Python-3.12-0F5C5A?style=flat-square&logo=python&logoColor=white)
+![Flutter](https://img.shields.io/badge/Flutter-Integration-0F5C5A?style=flat-square&logo=flutter)
+![Records](https://img.shields.io/badge/Records-2%2C719-F2A63B?style=flat-square)
+![Tests](https://img.shields.io/badge/Tests-55_Passed-0F5C5A?style=flat-square)
 
-![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-3.14+-0175C2?style=flat-square&logo=dart&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-groundwork-3ECF8E?style=flat-square&logo=supabase&logoColor=white)
-![Status](https://img.shields.io/badge/status-prototype-orange?style=flat-square)
+A Data Science extension for PASA that transforms historical retail listing data into accessible statistical price references for students.
 
-![Android](https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=white)
-![Web](https://img.shields.io/badge/Web-4285F4?style=flat-square&logo=googlechrome&logoColor=white)
-
-<br>
-
-[Overview](#overview) &nbsp;|&nbsp;
-[Features](#features) &nbsp;|&nbsp;
-[Prototype status](#prototype-status) &nbsp;|&nbsp;
-[Architecture](#architecture) &nbsp;|&nbsp;
-[Getting started](#getting-started) &nbsp;|&nbsp;
-[Supabase](#optional-supabase-setup) &nbsp;|&nbsp;
-[Project layout](#project-layout) &nbsp;|&nbsp;
-[Roadmap](#roadmap) &nbsp;|&nbsp;
-[Contributing](#contributing)
+[Overview](#overview) •
+[Dataset](#dataset) •
+[Methodology](#methodology) •
+[Results](#results-and-visualizations) •
+[Integration](#application-integration) •
+[Installation](#getting-started)
 
 </div>
 
 ---
 
-## Table of contents
-
-- [Overview](#overview)
-- [Features](#features)
-- [Prototype status](#prototype-status)
-- [Technology](#technology)
-- [Architecture](#architecture)
-- [Getting started](#getting-started)
-- [Optional Supabase setup](#optional-supabase-setup)
-- [Project layout](#project-layout)
-- [Testing and code quality](#testing-and-code-quality)
-- [Troubleshooting](#troubleshooting)
-- [Roadmap](#roadmap)
-- [FAQ](#faq)
-- [Contributing](#contributing)
-- [Contributors](#contributors)
-
----
-
 ## Overview
 
-Every semester, students buy books and supplies they use once, while the next batch of students pays full price for the same things. **PASA** keeps useful school items in circulation by connecting students who have items to pass on with students who need them.
+PASA is a campus marketplace that enables students to buy, sell, swap, and give away pre-owned school materials.
 
-Listings are organized around campus life:
+This repository focuses on the Data Science integration developed for the PASA collaborative project. It introduces **Retail Price Insights**, a feature that provides historical retail price references derived from descriptive statistical analysis.
 
-- Items that match a student's **course and year level** are shown first.
-- Messaging includes a simple way to propose an **on-campus meetup** (location, date, and time).
-- Every listing is one of three types: **sale**, **swap**, or **free**.
+Rather than automatically predicting secondhand selling prices, the feature allows students to explore typical historical prices, price ranges, and variability across selected school item types.
 
-> **The goal:** make school supplies more affordable, and help usable items find a next owner instead of going unused.
+### Project Objectives
 
-PASA is currently a **Flutter prototype**. Its screens and core flows can be explored today, while account, listing, and chat data are held in memory rather than loaded from a live service.
+- Prepare and curate a dataset of relevant school items.
+- Analyze historical retail prices using descriptive statistics.
+- Evaluate the consistency of statistical references using human-verified records.
+- Integrate eligible statistical outputs into the PASA application.
+- Establish a reproducible data processing and analysis pipeline.
 
----
+## Project at a Glance
 
-## Features
+| Indicator | Result |
+|---|---:|
+| Extracted product records | 76,337 |
+| Records with valid positive prices | 29,877 |
+| Final analytical records | 2,719 |
+| Human-verified analytical records | 300 |
+| Analyzed product types | 10 |
+| Product types integrated into PASA | 4 |
+| Records supporting the integrated feature | 842 |
+| Human-verified supporting records | 181 |
+| Generated visualizations | 15 |
+| Passed application tests | 55 |
 
-| Feature | Description |
+## Dataset
+
+The project uses the **Amazon Reviews 2023 – Office Products** metadata dataset from the McAuley Lab.
+
+| Attribute | Description |
 |---|---|
-| **Sign-in and registration** | Registration collects name, school email, course, year level, and campus. |
-| **Searchable marketplace feed** | Browse seeded listings, search by title, and filter by category or by listing type (sale, swap, or free). |
-| **Course-aware discovery** | Listings that match the signed-in profile's course and year appear first. |
-| **Item details** | View the description, condition, intended audience, and exchange details, then message the owner. |
-| **Post and manage listings** | Add a listing with category, condition, course and year, and type. Mark your own listing as sold, swapped, or given away, or remove it. |
-| **Saved items** | Keep listings in a dedicated saved tab for later. |
-| **Profile summary** | Review your own listings and the prototype's estimated value-kept counters. |
-| **Messages and meetups** | Send demo messages and propose a campus location, date, and time. |
-| **Responsive layouts** | Bottom navigation on narrow screens, navigation rail on wider ones. |
+| Source | Amazon Reviews 2023 |
+| Category | Office Products |
+| Original format | Compressed JSON Lines |
+| Analytical format | CSV |
+| Currency | USD |
+| Observation unit | Individual product metadata record |
+| Price basis | Historical retail listing prices |
+| Data collection | Existing publicly available dataset |
 
-### How a typical exchange flows
+**Dataset source:**  
+https://amazon-reviews-2023.github.io/
+
+### Selected Attributes
+
+| Attribute | Description |
+|---|---|
+| `product_id` | Unique product identifier |
+| `title` | Product title |
+| `product_type` | Assigned school item type |
+| `price_usd` | Historical retail listing price |
+| `average_rating` | Average product rating |
+| `rating_number` | Number of ratings |
+| `verification_status` | Human verification or automated screening status |
+
+Raw product records and individual annotations are excluded from the public repository because redistribution permissions have not been established. Aggregate analytical outputs and reproducibility scripts are provided instead.
+
+## Methodology
+
+### Data Science Pipeline
+
+```mermaid
+flowchart TD
+    A[Amazon Office Products Metadata] --> B[Product Extraction]
+    B --> C[Data Cleaning]
+    C --> D[Product Classification and Refinement]
+    D --> E[Human Verification and Automated Screening]
+    E --> F[Final Analytical Dataset]
+    F --> G[Exploratory Data Analysis]
+    G --> H[Statistical Reference Generation]
+    H --> I[Product Eligibility Assessment]
+    I --> J[JSON Export]
+    J --> K[Flutter Application Integration]
+```
+
+### Data Preparation
+
+The dataset underwent several processing stages to improve its relevance and suitability for statistical analysis.
+
+| Processing Stage | Records |
+|---|---:|
+| Initial product extraction | 76,337 |
+| Valid positive-price records | 29,877 |
+| Cleaned candidate dataset | 16,282 |
+| Refined candidate dataset | 15,415 |
+| Curated candidate dataset | 3,000 |
+| Final analytical dataset | 2,719 |
+
+Data preparation included:
+
+- Removal of missing and invalid prices.
+- Duplicate product identifier checks.
+- School item classification.
+- Screening of irrelevant products and accessories.
+- Identification of multipacks and bundles.
+- Price outlier screening.
+- Human verification of selected records.
+- Final product-type eligibility assessment.
+
+The final analytical dataset contains no duplicate product identifiers or missing price values.
+
+### Statistical Methods
+
+| Measure | Purpose |
+|---|---|
+| Mean | Average historical listing price |
+| Median | Typical historical listing price |
+| First quartile (Q1) | Lower reference of the middle 50% |
+| Third quartile (Q3) | Upper reference of the middle 50% |
+| Interquartile range (IQR) | Spread of the middle 50% |
+| Standard deviation | Overall price variability |
+| Coefficient of variation | Relative price variability |
+| Median difference | Consistency between analytical and verified subsets |
+
+The median was selected as the primary price reference because it is less sensitive to extreme values than the mean.
+
+## Results and Visualizations
+
+### 1. Dataset Composition
+
+<div align="center">
+<img src="data_science/visualizations/01_product_distribution.png" width="850" alt="School item record distribution">
+</div>
+
+The final dataset contains 2,719 records distributed across ten school item types. Notebooks, ballpoint pens, mechanical pencils, and staplers account for the largest portions of the curated dataset.
+
+Record counts reflect dataset curation and should not be interpreted as indicators of market demand.
+
+### 2. Overall Price Distribution
+
+<div align="center">
+<img src="data_science/visualizations/02_overall_price_distribution.png" width="850" alt="Overall retail listing price distribution">
+</div>
+
+| Statistic | Historical Price (USD) |
+|---|---:|
+| Minimum | $0.90 |
+| First quartile | $9.60 |
+| Median | $14.99 |
+| Mean | $20.51 |
+| Third quartile | $23.50 |
+| Maximum | $219.99 |
+| Standard deviation | $22.12 |
+
+The distribution is right-skewed, with the mean exceeding the median. This supports the use of the median as the primary typical-price reference.
+
+### 3. Median Price Comparison
+
+<div align="center">
+<img src="data_science/visualizations/03_median_price_comparison.png" width="850" alt="Median price comparison by product type">
+</div>
+
+Graphing calculators have the highest median historical listing price, while common stationery items generally have lower median prices.
+
+### 4. Price Variability
+
+<div align="center">
+<img src="data_science/visualizations/04_price_boxplots.png" width="850" alt="Price boxplots by product type">
+</div>
+
+Boxplots illustrate differences in price distributions, medians, quartiles, and variability across product types.
+
+The interquartile range provides a descriptive reference for the middle 50% of observed prices.
+
+### 5. Verified Subset Comparison
+
+<div align="center">
+<img src="data_science/visualizations/05_verified_subset_comparison.png" width="850" alt="Full dataset and human-verified subset median comparison">
+</div>
+
+The median price of each product type was compared with the median of its human-verified subset to assess the consistency of the generated price references.
+
+This is a descriptive sensitivity assessment, not independent predictive validation.
+
+### Statistical Summary
+
+| Product Type | Records | Q1 (USD) | Median (USD) | Q3 (USD) |
+|---|---:|---:|---:|---:|
+| Graphing Calculator | 96 | 73.74 | 99.99 | 139.49 |
+| Scientific Calculator | 100 | 15.02 | 20.45 | 29.24 |
+| Binder | 315 | 11.99 | 17.39 | 25.97 |
+| Stapler | 394 | 10.87 | 17.38 | 27.80 |
+| Notebook | 491 | 10.83 | 15.99 | 21.99 |
+| Ballpoint Pen | 445 | 9.50 | 14.99 | 27.99 |
+| Pencil Case | 249 | 9.95 | 11.99 | 15.99 |
+| Mechanical Pencil | 397 | 6.99 | 9.99 | 17.00 |
+| Ruler | 90 | 6.67 | 9.99 | 14.18 |
+| Gel Pen | 142 | 7.52 | 9.68 | 16.06 |
+
+Additional product-specific histograms are available in the [visualizations directory](data_science/visualizations/).
+
+## Product Eligibility Assessment
+
+To determine which statistical references were suitable for the prototype, the project established two display criteria:
+
+- At least 30 human-verified records per product type.
+- An absolute median difference of no more than 10% between the full product subset and its human-verified subset.
+
+The absolute percentage difference is calculated as:
+
+```text
+Difference (%) =
+|Full Median - Verified Median| / Full Median × 100
+```
+
+These are project-defined screening criteria, not statistical confidence levels.
+
+### Eligible Product Types
+
+| Product Type | Records | Verified | Median | Median Difference |
+|---|---:|---:|---:|---:|
+| Graphing Calculator | 96 | 49 | $99.99 | 1.00% |
+| Scientific Calculator | 100 | 53 | $20.45 | 2.30% |
+| Pencil Case | 249 | 39 | $11.99 | 0.00% |
+| Mechanical Pencil | 397 | 40 | $9.99 | 5.96% |
+
+Four product types met both display criteria, representing 842 analytical records, including 181 human-verified records.
+
+## Application Integration
+
+### Retail Price Insights
+
+The Data Science component is integrated directly into the PASA Flutter application.
+
+Users can access the feature through:
+
+- The dedicated **Insights** navigation tab.
+- The **View Retail Price Insights** button when creating a sale listing.
+
+### Available Information
+
+- Product type selection.
+- Historical median retail price.
+- First and third quartile references.
+- Mean and standard deviation.
+- Interquartile range.
+- Coefficient of variation.
+- Supporting and human-verified record counts.
+- Median consistency assessment.
+- Dataset source and limitations.
+
+### Integration Architecture
 
 ```mermaid
 flowchart LR
-    A[Sign in] --> B[Browse the feed]
-    B --> C[Open an item]
-    C --> D[Message the owner]
-    D --> E[Suggest a campus meetup]
-    E --> F[Mark as sold, swapped, or given away]
+    A[Python Analysis] --> B[Statistical Outputs]
+    B --> C[JSON Asset]
+    C --> D[PriceInsightService]
+    D --> E[PriceInsight Model]
+    E --> F[Retail Price Insights UI]
+    F --> G[Insights Tab]
+    F --> H[Sale Listing Form]
 ```
 
-### Listing types
+The application loads precomputed statistical results from a bundled JSON asset. A separate analytics server is not required at runtime.
 
-| Type | Meaning |
-|---|---|
-| **Sale** | The owner sells the item for a price. |
-| **Swap** | The owner trades the item for another item. |
-| **Free** | The owner gives the item away at no cost. |
+The feature does not automatically set selling prices or modify marketplace transaction records.
 
-<!--
-SCREENSHOTS
-Add screenshots of the app here, for example:
+### Sample Data Output
 
-<p align="center">
-  <img src="docs/screenshots/feed.png" width="220" alt="Marketplace feed" />
-  <img src="docs/screenshots/item.png" width="220" alt="Item details" />
-  <img src="docs/screenshots/chat.png" width="220" alt="Chat and meetup" />
-</p>
--->
-
----
-
-## Prototype status
-
-PASA is **not yet a production marketplace**. The current app runs entirely on local, in-memory demo services.
-
-| Area | State | Notes |
-|---|:---:|---|
-| Screens and navigation | Working | Auth, feed, details, post, saved, profile, messages. |
-| Search, filters, course-aware sorting | Working | Runs over seeded in-memory listings. |
-| Listing management | Working | Changes live in memory only. |
-| Login | Demo | No server call. Any email the form accepts plus a password of 6 or more characters opens the app. |
-| Registration | Demo | Validates the form and requires an address ending in `.edu` or `.edu.ph`, but creates no real account. |
-| Chat replies and meetups | Simulated | Replies are simulated, and meetup agreements are local UI state. |
-| Supabase | Groundwork | Client setup and schema exist, but auth, listing, and chat services are **not wired to it yet**. |
-| Photo uploads | Not yet | `image_picker` is included as a dependency only. |
-| Password reset and item reporting | Not yet | Planned. |
-| Payments, delivery, transactions | Not provided | Any real deployment would need appropriate safety guidance and supporting services. |
-
-> **Note:** seed listings, saved-item changes, new listings, profile state, and chats are all reset when the app process closes.
-
----
-
-## Technology
-
-| Layer | Tools |
-|---|---|
-| **App** | Flutter and Dart (SDK 3.14 or newer) |
-| **UI** | Material-style widgets with responsive layouts |
-| **Backend groundwork** | Supabase Flutter client, PostgreSQL schema, Row Level Security policies, item-photo storage policies |
-| **Image selection** | `image_picker` (photo upload not yet implemented) |
-| **Platforms** | Android, iOS, web, Windows, macOS, Linux |
-
----
-
-## Architecture
-
-The UI talks to a thin service layer. Today, those services read and write in-memory seeded data. The Supabase client can be initialized, but nothing in the service layer uses it yet.
-
-```mermaid
-flowchart LR
-    UI[Flutter screens] --> S[In-memory services<br/>auth, listings, chat]
-    S --> D[(Seeded demo data)]
-    UI -. not connected yet .-> SB[(Supabase)]
+```json
+{
+  "product_type": "Scientific Calculator",
+  "record_count": 100,
+  "verified_count": 53,
+  "lower_reference_usd": 15.02,
+  "typical_reference_usd": 20.45,
+  "upper_reference_usd": 29.24,
+  "verified_median": 19.98,
+  "absolute_difference_percent": 2.30,
+  "app_display_eligible": true,
+  "currency": "USD"
+}
 ```
 
-### Design notes
+The complete application data is stored in:
 
-- **Feature-based structure.** Each area of the app (auth, home, listings, messages, profile, saved) lives under `lib/features/`.
-- **Services as the integration seam.** Auth, listing, and chat logic sit in `lib/services/`. Connecting Supabase means replacing the in-memory implementations, not rewriting the screens.
-- **Optional backend.** If Supabase credentials are not supplied, startup skips Supabase initialization and the app continues with demo data.
-- **Responsive navigation.** Narrow screens use a bottom navigation bar, and wider screens use a navigation rail.
+[`assets/data/pasa_price_insights.json`](assets/data/pasa_price_insights.json)
 
----
+## Technology Stack
 
-## Getting started
+| Component | Technology |
+|---|---|
+| Data processing | Python, pandas, NumPy |
+| Data visualization | Matplotlib, Seaborn |
+| Statistical analysis | Descriptive statistics |
+| Data interchange | CSV and JSON |
+| Application | Flutter and Dart |
+| Marketplace backend | Supabase |
+| Testing | Flutter unit and widget tests |
+| Version control | Git and GitHub |
+
+## Repository Structure
+
+```text
+PASA-DS/
+├── assets/
+│   └── data/
+│       └── pasa_price_insights.json
+├── data_science/
+│   ├── scripts/
+│   │   ├── extract_dataset.py
+│   │   ├── clean_dataset.py
+│   │   ├── validate_dataset.py
+│   │   ├── refine_dataset.py
+│   │   ├── targeted_refinement.py
+│   │   ├── automated_curation.py
+│   │   ├── finalize_dataset.py
+│   │   ├── exploratory_data_analysis.py
+│   │   ├── generate_price_references.py
+│   │   └── workspace_config.py
+│   ├── reports/
+│   │   ├── preprocessing/
+│   │   ├── eda/
+│   │   └── price_insights/
+│   ├── visualizations/
+│   ├── requirements.txt
+│   └── README.md
+├── lib/
+│   ├── features/
+│   │   ├── home/
+│   │   ├── listings/
+│   │   └── price_insights/
+│   ├── models/
+│   │   └── price_insight.dart
+│   └── services/
+│       └── price_insight_service.dart
+├── test/
+│   └── price_insights/
+│       ├── price_insight_test.dart
+│       └── price_insight_widget_test.dart
+├── pubspec.yaml
+└── README.md
+```
+
+## Getting Started
 
 ### Prerequisites
 
-- Flutter SDK installed and available on your `PATH`
-- Dart SDK **3.14 or newer** (the version constraint is in `pubspec.yaml`)
-- A supported device, emulator, browser, or desktop target
+- Flutter SDK compatible with the project's Dart SDK constraint.
+- Python 3.12.10 for reproducing the analysis.
+- Git.
+- Chrome, Android emulator, or another supported Flutter target.
+- Appropriate Supabase configuration for marketplace authentication and services.
 
-Check your setup and available run targets:
+### Clone the Repository
 
-```powershell
+```bash
+git clone https://github.com/onlymarkive/PASA-DS.git
+cd PASA-DS
+```
+
+### Run the Application
+
+```bash
 flutter doctor
-flutter devices
-```
-
-### Run the prototype
-
-From the repository root, install packages and launch on the default target:
-
-```powershell
 flutter pub get
-flutter run
-```
-
-Or pick a target from `flutter devices`:
-
-```powershell
+flutter devices
 flutter run -d chrome
-flutter run -d windows
 ```
 
-### Try the demo
+Configure the marketplace backend as required by the application. Never commit private credentials.
 
-1. Launch the app and open the sign-in screen.
-2. Sign in with any email the form accepts and a password of 6 or more characters. No server is contacted.
-3. Browse the feed, open an item, and send a message to see a simulated reply.
-4. Post a listing, then mark it as sold, swapped, or given away from your profile.
+### Reproduce the Statistical Analysis
 
-<details>
-<summary><b>Platform notes</b></summary>
+Install the Python dependencies:
 
-- **Android** runs on an emulator or a connected device.
-- **iOS and macOS** builds require macOS and the relevant Apple development tools.
-- If a target is missing, enable its support in Flutter and check `flutter doctor` for the toolchain it needs.
-- On Windows, Flutter needs **Developer Mode** turned on so it can create symlinks during `flutter pub get`.
-
-</details>
-
-### Build
-
-```powershell
-flutter build apk
-flutter build web
-flutter build windows
+```bash
+python -m pip install -r data_science/requirements.txt
 ```
 
-Apple targets must be built on macOS with Xcode configured.
-
----
-
-## Optional Supabase setup
-
-Supabase is **optional** for the current demo. Without it, the app skips Supabase initialization and continues with demo data.
-
-<details>
-<summary><b>Add your credentials locally</b></summary>
-
-Copy the example file and edit the placeholders:
-
-```powershell
-Copy-Item env.example.json env.json
-```
-
-Set `SUPABASE_URL` and `SUPABASE_ANON_KEY` in `env.json`, then start the app with:
-
-```powershell
-flutter run --dart-define-from-file=env.json
-```
-
-`env.json` is ignored by Git. **Never commit private credentials.** A Supabase publishable (anon) key is meant for client apps, but it must be paired with correctly configured access policies. Never put a service-role key in the app.
-
-</details>
-
-<details>
-<summary><b>Prepare the database schema</b></summary>
-
-The initial schema is in [`supabase/schema.sql`](supabase/schema.sql).
-
-1. Create a Supabase project.
-2. Open **SQL Editor** in its dashboard and run `supabase/schema.sql`.
-3. For sample records, follow the setup notes at the top of `supabase/seed.sql`: create the listed demo users in Supabase Authentication, then run that seed script.
-4. Put the project URL and client key in your local `env.json`.
-
-</details>
-
-> **Important:** supplying credentials only initializes the client. It does **not** make the current screens read or write database records. The seed script fills the Supabase database only, so those rows will not show up in the running prototype until the services are connected. Treat the SQL and data model as backend groundwork, not as proof the app is already connected.
-
----
-
-## Project layout
+Place the original final analytical dataset in the local workspace:
 
 ```text
-PASA/
-├── android/                 # Android app and Gradle configuration
-├── ios/                     # iOS runner and Xcode project
-├── lib/
-│   ├── app.dart             # App theme and login/home routing
-│   ├── main.dart            # Startup and optional Supabase initialization
-│   ├── core/                # Shared constants, theme, and responsive helpers
-│   ├── data/                # In-memory seeded marketplace items
-│   ├── features/            # Auth, home, listings, messages, profile, saved
-│   ├── models/              # Item, profile, chat, conversation, message models
-│   ├── services/            # Current in-memory auth, listing, and chat services
-│   └── shared/widgets/      # Reusable interface components
-├── linux/                   # Linux desktop runner
-├── macos/                   # macOS desktop runner
-├── supabase/
-│   ├── schema.sql           # Initial PostgreSQL schema and policies
-│   └── seed.sql             # Optional Supabase demo records
-├── test/                    # Flutter widget tests
-├── web/                     # Web app entry point and icons
-└── windows/                 # Windows desktop runner
+data_science/datasets/workspace/
+└── pasa_final_analytical_dataset.csv
 ```
 
----
+Run the analysis and reference generation scripts:
 
-## Testing and code quality
+```bash
+python data_science/scripts/exploratory_data_analysis.py
+python data_science/scripts/generate_price_references.py
+```
 
-Run these before opening a change:
+The scripts generate statistical reports, visualizations, and application-ready JSON outputs.
 
-```powershell
-flutter analyze
+Full preprocessing requires the original Amazon metadata and the project's human-verification files. These row-level files are not distributed in this repository.
+
+For detailed reproducibility instructions, refer to the [Data Science documentation](data_science/README.md).
+
+## Testing and Evaluation
+
+| Testing Component | Result |
+|---|---|
+| New Data Science feature tests | 40 passed |
+| Original PASA tests | 15 passed |
+| Total automated tests | 55 passed |
+| Static analysis errors | 0 |
+| Static analysis warnings | 0 |
+| Static analysis informational findings | 31 |
+| Browser functional testing | Passed |
+| JSON reproduction comparison | Matched |
+
+Testing covered:
+
+- JSON loading and model parsing.
+- Statistical consistency.
+- Product eligibility filtering.
+- Dataset metadata.
+- User interface rendering.
+- Product selection and statistics updates.
+- Existing application functionality.
+
+Run the tests using:
+
+```bash
 flutter test
+flutter analyze
 ```
 
-- `flutter analyze` runs static analysis on the Dart code.
-- `flutter test` runs the widget tests in `test/`.
+These results reflect the recorded project testing session. Native Android testing has not been independently verified.
 
----
+## Limitations
 
-## Troubleshooting
+- Prices represent historical Amazon retail listings in USD.
+- The dataset does not represent current Philippine retail prices.
+- Listing prices are not completed transaction prices.
+- Product condition and package quantities may vary.
+- Automated screening may retain classification errors.
+- Only a subset of records was manually verified.
+- Curated sampling and outlier screening may influence statistical results.
+- The verified subset overlaps with the analytical dataset.
+- The feature does not predict secondhand selling prices.
 
-| Problem | Likely cause | Fix |
-|---|---|---|
-| `flutter pub get` fails with a symlink error on Windows | Developer Mode is off | Turn on Developer Mode in Windows settings, then run it again. |
-| A run target is missing from `flutter devices` | Platform support is not enabled or its toolchain is missing | Enable the platform in Flutter and follow the hints from `flutter doctor`. |
-| Dart version error during `flutter pub get` | The installed SDK is older than the `pubspec.yaml` constraint | Upgrade Flutter so its Dart SDK is 3.14 or newer. |
-| Supabase credentials set, but no database data appears | Services are not wired to Supabase yet | Expected for now. See [Prototype status](#prototype-status). |
-| Listings or chats disappear after restart | Data is held in memory only | Expected for now. Data resets when the app process closes. |
-| iOS or macOS build fails on Windows or Linux | Apple targets need macOS and Xcode | Build on a Mac with Xcode configured. |
+> Retail Price Insights provides descriptive historical price references for informational purposes only. Users remain responsible for determining their own selling prices.
 
----
+## Future Improvements
 
-## Roadmap
+- Incorporate relevant Philippine retail and secondhand marketplace data.
+- Expand the number of supported school item types.
+- Improve product classification and package quantity screening.
+- Increase human-verification coverage.
+- Evaluate the feature using independent datasets.
+- Conduct additional mobile-device testing.
 
-Planned work, based on the gaps listed in [Prototype status](#prototype-status):
+## Project Team
 
-- [ ] Connect auth, listing, and chat services to Supabase
-- [ ] Real registration with school email verification
-- [ ] Photo uploads for listings using `image_picker` and storage policies
-- [ ] Password reset
-- [ ] Item reporting
-- [ ] Persistent saved items, profile, and conversations
-- [ ] Safety guidance for in-person meetups
+### HEHE — CS-4101
 
-Payments, delivery, and transaction handling are outside the current scope.
+| Name | Role |
+|---|---|
+| Irish D. Rivera | Team Leader |
+| Marc Vergel B. Niepes | Member |
+| James Louie Lacerna | Member |
+| Marielle J. Rectin | Member |
 
----
+**Course:** CS 421 – Fundamentals of Data Science  
+**Instructor:** Dr. Francis Jesmar P. Montalbo
 
-## FAQ
+Batangas State University – The National Engineering University  
+Alangilan Campus  
+College of Informatics and Computing Sciences
 
-**Is PASA a real marketplace right now?**
-No. It is a prototype that runs on seeded demo data held in memory.
+### Collaborating Team
 
-**Do I need a Supabase account to run it?**
-No. Supabase is optional, and the app runs without it.
+**Fourman — CS-3104**
 
-**Why do I still see demo data after adding Supabase credentials?**
-Credentials only initialize the client. The in-memory services have not been replaced with Supabase-backed ones yet.
+- John Rommel P. Fernandez — Team Leader
+- Rjay D. Arazula
+- Dhanreigh Atienza
+- Lloyd Reinier Lopez
 
-**Why does registration require `.edu` or `.edu.ph`?**
-PASA is built for students, so registration validates that the email looks like a school address. In the prototype, this is a form check only and no account is created.
+## Acknowledgments
 
-**Does PASA handle payments?**
-No. Students arrange exchanges themselves, and the app only helps them agree on a campus meetup.
+This repository is a Data Science extension of the original PASA application developed by the collaborating third-year Computer Science team.
 
----
-
-## Contributing
-
-Contributions are welcome.
-
-1. Create a branch for your change.
-2. Keep the scope focused.
-3. Describe what changed and how you checked it.
-4. Keep the prototype/backend distinction in mind, and update this README when setup steps or user-visible behavior change.
-5. Run `flutter analyze` and `flutter test` before opening a change.
-
----
-
-## Contributors
-
-<table align="center">
-  <tr>
-    <td align="center">
-      <a href="https://github.com/Rjay29">
-        <img src="https://github.com/Rjay29.png" width="80" alt="Rjay29" /><br />
-        <sub><b>Rjay29</b></sub>
-      </a>
-    </td>
-    <td align="center">
-      <a href="https://github.com/Nicojin">
-        <img src="https://github.com/Nicojin.png" width="80" alt="Nicojin" /><br />
-        <sub><b>Nicojin</b></sub>
-      </a>
-    </td>
-    <td align="center">
-      <a href="https://github.com/Bunnrei">
-        <img src="https://github.com/Bunnrei.png" width="80" alt="Bunnrei" /><br />
-        <sub><b>Bunnrei</b></sub>
-      </a>
-    </td>
-    <td align="center">
-      <a href="https://github.com/Dadanchii">
-        <img src="https://github.com/Dadanchii.png" width="80" alt="Dadanchii" /><br />
-        <sub><b>Dadanchii</b></sub>
-      </a>
-    </td>
-  </tr>
-</table>
+- [Original PASA Repository](https://github.com/Rjay29/PASA)
+- [PASA Data Science Repository](https://github.com/onlymarkive/PASA-DS)
+- [Amazon Reviews 2023 Dataset](https://amazon-reviews-2023.github.io/)
 
 ---
 
 <div align="center">
 
-**PASA** is an evolving student marketplace prototype.<br>
-Feature availability and backend integration may change as development continues.
+**PASA**
+
+Pass it on. Make it count.
+
+Developed as a collaborative academic project, December 2026.
 
 </div>
