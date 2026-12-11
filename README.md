@@ -3,7 +3,7 @@
 
 # PASA | Data Science
 
-### Pass it on, Save a semester.
+### Pass it on. Save a semester.
 
 **Retail Price Insights for a Campus Marketplace Using Descriptive Statistical Analysis**
 
@@ -518,7 +518,7 @@ This repository is a Data Science extension of the original PASA application dev
 
 **PASA**
 
-Pass it on, Save a semester.
+Pass it on. Save a semester.
 
 Developed as a collaborative academic project, December 2026.
 
